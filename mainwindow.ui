@@ -89,16 +89,56 @@ QCalendarWidget {
        <number>0</number>
       </property>
       <widget class="QWidget" name="page_7">
-       <widget class="QLineEdit" name="txtBroker">
-        <property name="geometry">
-         <rect>
-          <x>90</x>
-          <y>70</y>
-          <width>331</width>
-          <height>51</height>
-         </rect>
-        </property>
-       </widget>
+       <property name="styleSheet">
+        <string notr="true">/* 整個背景深色化，符合現代開發風格 */
+QWidget {
+    background-color: #1e1e24;
+    color: #f5f5f7;
+    font-family: &quot;Microsoft JhengHei&quot;, &quot;Segoe UI&quot;, sans-serif;
+}
+
+/* 美化輸入框 (IP 與 Port) */
+QLineEdit {
+    background-color: #2a2a35;
+    border: 1px solid #444454;
+    border-radius: 8px;
+    padding: 10px 15px;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+/* 當滑鼠點擊輸入框時的發光效果 */
+QLineEdit:focus {
+    border: 1px solid #00adb5;
+}
+
+/* 美化連線按鈕 */
+QPushButton {
+    background-color: #00adb5;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* 滑鼠移到按鈕上的變色回饋 */
+QPushButton:hover {
+    background-color: #008f96;
+}
+
+/* 按鈕按下去的效果 */
+QPushButton:pressed {
+    background-color: #006b70;
+}
+
+/* 狀態提示文字標籤 */
+QLabel {
+    color: #b3b3b3;
+    font-size: 13px;
+}</string>
+       </property>
        <widget class="QLabel" name="label_3">
         <property name="geometry">
          <rect>
@@ -110,16 +150,6 @@ QCalendarWidget {
         </property>
         <property name="text">
          <string>輸入ip</string>
-        </property>
-       </widget>
-       <widget class="QLineEdit" name="txtBroker_2">
-        <property name="geometry">
-         <rect>
-          <x>90</x>
-          <y>170</y>
-          <width>331</width>
-          <height>51</height>
-         </rect>
         </property>
        </widget>
        <widget class="QLabel" name="label_4">
@@ -147,6 +177,24 @@ QCalendarWidget {
         <property name="text">
          <string>PushButton</string>
         </property>
+       </widget>
+       <widget class="QWidget" name="verticalLayoutWidget">
+        <property name="geometry">
+         <rect>
+          <x>240</x>
+          <y>100</y>
+          <width>160</width>
+          <height>95</height>
+         </rect>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_6">
+         <item>
+          <widget class="QLineEdit" name="txtBroker_2"/>
+         </item>
+         <item>
+          <widget class="QLineEdit" name="txtBroker"/>
+         </item>
+        </layout>
        </widget>
       </widget>
       <widget class="QWidget" name="page">
