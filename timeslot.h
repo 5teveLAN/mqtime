@@ -15,7 +15,7 @@ public:
 
     explicit TimeSlot(const QString &time);
     void addVote(const QString &user);
-
+    void removeVote(const QString &user);
     // Getter
     QString getTime() const;
     QStringList getVoters() const;

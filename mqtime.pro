@@ -1,4 +1,5 @@
 QT += widgets
+QT += mqtt
 
 CONFIG += c++17
 
@@ -8,12 +9,22 @@ CONFIG += c++17
 
 SOURCES += \
     event.cpp \
+    eventhandler.cpp \
     main.cpp \
-    mainwindow.cpp
+    mainwindow.cpp \
+    multiselectcalendar.cpp \
+    participant.cpp \
+    session.cpp \
+    timeslot.cpp
 
 HEADERS += \
     event.h \
-    mainwindow.h
+    eventhandler.h \
+    mainwindow.h \
+    multiselectcalendar.h \
+    participant.h \
+    session.h \
+    timeslot.h
 
 FORMS += \
     mainwindow.ui

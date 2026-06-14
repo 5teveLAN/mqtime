@@ -1,5 +1,6 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
+
 #include <QMainWindow>
 #include <QStringList>
 #include <QTime>
@@ -14,7 +15,10 @@ QT_END_NAMESPACE
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
+    Ui::MainWindow *ui;
+    Event *m_event;
 
+    void initializeTimeTables();
 public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
@@ -40,16 +44,16 @@ public slots:
     void onEventJoinSuccessed(Event *event);
     void onEventJoinFailed();
     // Page 3
-    void onEventMatrixUpdated(Event *event);
+    void onEventMatrixUpdated();
 
 private slots:
     void on_btnHost_clicked();
     void on_btnGuest_clicked();
     void on_btnCreateEvent_clicked();
     void on_btnJoinEvent_clicked();
-    void on_pushButton_clicked();
+    void on_btnSubmitTime_clicked();
 
-private:
-    Ui::MainWindow *ui;
+    void on_btnGroupTime_clicked();
+    void on_btnYourTime_clicked();
 };
 #endif // MAINWINDOW_H
