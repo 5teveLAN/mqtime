@@ -51,10 +51,12 @@ public:
     // TimeSlot
     void addTimeSlot(const QString &time);
 
-    QList<TimeSlot> getTimeSlots() const;
+    QList<TimeSlot> getTimeslots() const;
 
     // 投票
+    int getMaxVoteCount() const;
     void vote(const QString &user,const QString &time);
+    void clearUserVotes(const QString &user);
 
     // 根據日期與時間範圍建立時段
     void createSchedule(int intervalMinutes);

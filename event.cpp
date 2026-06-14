@@ -53,6 +53,27 @@ void Event::vote(const QString &user,const QString &time)
     }
 }
 
+void Event::clearUserVotes(const QString &user)
+{
+    // 1. Clear the timeslot records from the participant object
+    for (Participant &participant : m_participants)
+    {
+        if (participant.name() == user)
+        {
+            participant.clearVotes();
+            break; // Found the user, exit loop early
+        }
+    }
+
+    // 2. Remove the user's vote from every individual TimeSlot in the event
+    for (TimeSlot &slot : m_timeSlots)
+    {
+        slot.removeVote(user);
+    }
+
+    qDebug() << "[Event] Cleared all previous votes for user:" << user;
+}
+
 QStringList Event::getBestTimes() const
 {
     QStringList bestTimes;
@@ -105,7 +126,20 @@ QList<Participant> Event::getParticipants() const
     return m_participants;
 }
 
-QList<TimeSlot> Event::getTimeSlots() const
+QList<TimeSlot> Event::getTimeslots() const
 {
     return m_timeSlots;
+}
+
+int Event::getMaxVoteCount() const
+{
+    int maxVotes = 0;
+    for (const TimeSlot &slot : m_timeSlots)
+    {
+        if (slot.getVoteCount() > maxVotes)
+        {
+            maxVotes = slot.getVoteCount();
+        }
+    }
+    return maxVotes;
 }

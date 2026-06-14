@@ -1,5 +1,6 @@
 #include "eventhandler.h"
 #include <QRandomGenerator>
+#include <algorithm> // Required for std::sort
 
 EventHandler::EventHandler(Session *session, QObject *parent)
     : QObject{parent}
@@ -12,13 +13,13 @@ EventHandler::EventHandler(Session *session, QObject *parent)
     }
 }
 
+
 void EventHandler::onCreateEventSubmitted(QString eventName, QStringList dates, QTime startTime, QTime endTime)
 {
     // 1. Convert QStringList of dates to QList<QDate>
     QList<QDate> convertedDates;
     QString currentUser = m_session->getCurrentUser();
 
-    // Applied std::as_const here as well to optimize the input list loop
     for (const QString &dateStr : std::as_const(dates)) {
         QDate date = QDate::fromString(dateStr, "yyyy-MM-dd");
         if (date.isValid()) {
@@ -26,36 +27,38 @@ void EventHandler::onCreateEventSubmitted(QString eventName, QStringList dates, 
         }
     }
 
-    // 2. Populate your m_event object using its setters
+    // 2. Sort the dates chronologically using standard C++ algorithms
+    // std::sort rearranges elements from earliest to latest automatically for QDate structures
+    std::sort(convertedDates.begin(), convertedDates.end());
+
+    // 3. Populate your m_event object using its setters (Now safely ordered!)
     if (!m_event) {
         m_event = new Event();
     }
     m_event->setTitle(eventName);
-    m_event->setSelectedDates(convertedDates);
+    m_event->setSelectedDates(convertedDates); // Model stores ordered collection
     m_event->setTimeRange(startTime, endTime);
     m_event->setCreator(currentUser);
-    m_event->addParticipant(currentUser);
-    // 3. Generate hourly TimeSlots for each selected date within the time range
-    // FIX: Added std::as_const to prevent list detachment
+
+    // 4. Generate hourly TimeSlots (Will also be appended sequentially)
     for (const QDate &date : std::as_const(convertedDates))
     {
         QTime currentSlotTime = startTime;
-
         while (currentSlotTime < endTime)
         {
-            // FIX: Used multi-arg .arg() override syntax to prevent redundant string allocations
             QString slotString = QString("%1 %2")
-                                     .arg(date.toString("yyyy-MM-dd"), currentSlotTime.toString("HH:mm"));
+            .arg(date.toString("yyyy-MM-dd"), currentSlotTime.toString("HH:mm"));
 
             m_event->addTimeSlot(slotString);
             currentSlotTime = currentSlotTime.addSecs(3600);
         }
     }
 
-    // 4. Generate the invite code and notify the MainWindow
+    // 5. Generate the invite code and notify the MainWindow
     m_inviteCode = this->generateInviteCode();
     emit eventCreationSuccessed(m_inviteCode, m_event);
 }
+
 
 void EventHandler::onJoinEventSubmitted(QString inviteCode)
 {
@@ -69,7 +72,6 @@ void EventHandler::onJoinEventSubmitted(QString inviteCode)
 
 void EventHandler::onTimeSelectionChanged(QStringList timeSlots)
 {
-    // 1. Ensure we have a valid event instance to modify
     if (!m_event)
     {
         qWarning() << "[EventHandler] Cannot update time selection: m_event is null.";
@@ -78,11 +80,18 @@ void EventHandler::onTimeSelectionChanged(QStringList timeSlots)
 
     QString currentUser = m_session->getCurrentUser();
 
+    // FIRST: Clear all previous data records for this user across the entire event
+    m_event->clearUserVotes(currentUser);
+
+    // SECOND: Append the fresh selection state sequentially
     for (const QString &slotTime : timeSlots)
     {
         m_event->vote(currentUser, slotTime);
     }
 
+    qDebug() << "[EventHandler] Overwrote selection matrix successfully for user:" << currentUser;
+
+    // Broadcast the signal to refresh the UI tables (both Your Time and Group Time)
     emit eventMatrixUpdated();
 }
 

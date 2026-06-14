@@ -16,7 +16,7 @@ public:
     explicit Participant(const QString &name);
 
     void vote(const QString &time);
-
+    void clearVotes();
     QString name() const;
 
     QStringList availableTimes() const;

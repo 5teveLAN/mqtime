@@ -10,6 +10,12 @@ void TimeSlot::addVote(const QString &user)
     m_voters.append(user);
 }
 
+void TimeSlot::removeVote(const QString &user)
+{
+    // Remove the user from this specific timeslot's voter list
+    m_voters.removeAll(user);
+}
+
 QString TimeSlot::getTime() const
 {
     return m_time;

@@ -6,21 +6,467 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>263</width>
-    <height>248</height>
+    <width>398</width>
+    <height>483</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
-  <widget class="QWidget" name="centralwidget"/>
-  <widget class="QStatusBar" name="statusbar"/>
-  <action name="actionSettings">
-   <property name="text">
-    <string>Settings</string>
+  <property name="styleSheet">
+   <string notr="true">/* ==========================================
+   1. TABLE STYLES (Page 4 / Matrix Layout)
+   ========================================== */
+QTableWidget#tableTimeMatrix {
+  background-color: #050505;
+  gridline-color: #222222;
+  border: 1px solid #333333;
+  border-radius: 8px;
+}
+
+QHeaderView::section {
+  background-color: #0d0d0d;
+  color: #888888;
+  padding: 8px;
+  border: 1px solid #222222;
+  font-size: 12px;
+}
+
+/* ==========================================
+   2. GLOBAL BUTTON DEFAULT STYLES
+   ========================================== */
+QPushButton {
+  background-color: #f0f0f0; 
+  color: #333333;            
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+
+QPushButton:hover {
+  background-color: #e5e5e5;
+}
+
+/* ==========================================
+   3. SPECIFIC SUBMIT BUTTON
+   ========================================== */
+QPushButton#btnSubmitTime {
+  background-color: #2ecc71;
+  color: #ffffff;
+  border-radius: 6px;
+  font-weight: bold;
+  min-height: 40px;
+}
+
+QPushButton#btnSubmitTime:hover {
+  background-color: #27ae60;
+}
+
+/* ==========================================
+   4. NAVIGATION BUTTONS (Your Time / Group Time)
+   ========================================== */
+/* Default / Unchecked State (Dark Theme base) */
+QPushButton#btnYourTime:unchecked, 
+QPushButton#btnGroupTime:unchecked {
+  background-color: #121212;
+  color: #888888;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  padding: 10px;
+  font-weight: bold;
+}
+
+/* Hover State for Navigation Buttons */
+QPushButton#btnYourTime:unchecked:hover, 
+QPushButton#btnGroupTime:unchecked:hover {
+  background-color: #1c1c1c;
+  color: #b3b3b3;
+}
+
+/* Active / Checked State (白底黑字 + 藍框) */
+QPushButton#btnYourTime:checked, 
+QPushButton#btnGroupTime:checked {
+  background-color: #ffffff; 
+  color: #111111;            
+  font-weight: bold;         
+  border: 2px solid #2b73af; 
+  padding: 9px; /* Compensates for the 2px border change to prevent layout jumping */
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout_5">
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="page_1">
+       <property name="font">
+        <font>
+         <family>.AppleSystemUIFont</family>
+        </font>
+       </property>
+       <layout class="QVBoxLayout" name="verticalLayout">
+        <item>
+         <widget class="QLabel" name="label">
+          <property name="font">
+           <font>
+            <pointsize>28</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>MeetSync</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="txtUsername">
+          <property name="placeholderText">
+           <string>請輸入您的暱稱...</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_2">
+          <property name="font">
+           <font>
+            <pointsize>12</pointsize>
+            <bold>false</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>輕量、免帳號的多人時間協調工具</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout">
+          <item>
+           <widget class="QPushButton" name="btnHost">
+            <property name="text">
+             <string>發起新活動 (Host)</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnGuest">
+            <property name="text">
+             <string>加入既有活動 (Guest)</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_2_host">
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <widget class="QLineEdit" name="txtEventName">
+          <property name="text">
+           <string/>
+          </property>
+          <property name="placeholderText">
+           <string>輸入活動名稱</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="MultiSelectCalendar" name="calendarWidget">
+          <property name="styleSheet">
+           <string notr="true">
+
+/* 星期幾與日期 */
+QCalendarWidget QAbstractItemView:enabled {
+    color: #FFFFFF;
+    selection-background-color: #FFFFFF; /* 選中的日期變白底 */
+    selection-color: #000000;            /* 字變黑 */
+}
+
+/* 網格線顏色 */
+QCalendarWidget {
+    border: 1px solid #333333;
+}</string>
+          </property>
+          <property name="gridVisible">
+           <bool>false</bool>
+          </property>
+          <property name="verticalHeaderFormat">
+           <enum>QCalendarWidget::VerticalHeaderFormat::NoVerticalHeader</enum>
+          </property>
+          <property name="navigationBarVisible">
+           <bool>true</bool>
+          </property>
+          <property name="dateEditEnabled">
+           <bool>true</bool>
+          </property>
+          <property name="dateEditAcceptDelay">
+           <number>15</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_2">
+          <item>
+           <widget class="QComboBox" name="comboStartHour">
+            <item>
+             <property name="text">
+              <string>08:00 AM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>09:00 AM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>10:00 AM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>11:00 AM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>12:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>1:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>2:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>3:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>4:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>5:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string/>
+             </property>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QComboBox" name="comboEndHour">
+            <item>
+             <property name="text">
+              <string>08:00 AM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>09:00 AM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>10:00 AM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>11:00 AM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>12:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>1:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>2:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>3:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>4:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string>5:00 PM</string>
+             </property>
+            </item>
+            <item>
+             <property name="text">
+              <string/>
+             </property>
+            </item>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnCreateEvent">
+          <property name="text">
+           <string>建立活動</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_2_guest">
+       <layout class="QVBoxLayout" name="verticalLayout_3">
+        <item>
+         <widget class="QLineEdit" name="txtInviteCode">
+          <property name="placeholderText">
+           <string>請輸入朋友給你的邀請碼...</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="lblInviteCode">
+          <property name="font">
+           <font>
+            <pointsize>18</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>Hi👋, 邀請碼: XXXXX</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnJoinEvent">
+          <property name="text">
+           <string>進入活動</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="page_3">
+       <layout class="QVBoxLayout" name="verticalLayout_4">
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_3">
+          <item>
+           <widget class="QPushButton" name="btnYourTime">
+            <property name="text">
+             <string>Your Time</string>
+            </property>
+            <property name="checkable">
+             <bool>true</bool>
+            </property>
+            <property name="checked">
+             <bool>false</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnGroupTime">
+            <property name="text">
+             <string>Group Time</string>
+            </property>
+            <property name="checkable">
+             <bool>true</bool>
+            </property>
+            <property name="checked">
+             <bool>false</bool>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="lblInviteCode_2">
+            <property name="text">
+             <string>Hi 👋, 邀請碼：XXXXX</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QStackedWidget" name="stackedTableContainer">
+          <property name="currentIndex">
+           <number>1</number>
+          </property>
+          <widget class="QWidget" name="page">
+           <layout class="QVBoxLayout" name="verticalLayout_7">
+            <item>
+             <widget class="QTableWidget" name="tableYourTime"/>
+            </item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="page_2">
+           <layout class="QVBoxLayout" name="verticalLayout_6">
+            <item>
+             <widget class="QTableWidget" name="tableGroupTime">
+              <property name="enabled">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnSubmitTime">
+          <property name="text">
+           <string>送出</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>398</width>
+     <height>30</height>
+    </rect>
    </property>
-  </action>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>MultiSelectCalendar</class>
+   <extends>QCalendarWidget</extends>
+   <header>multiselectcalendar.h</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>
