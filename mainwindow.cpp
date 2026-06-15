@@ -97,3 +97,14 @@ void MainWindow::onEventMatrixUpdated(Event *event)
 {
     ui->tableTimeMatrix->clearContents();
 }
+void MainWindow::on_btnYourTime_clicked()
+{
+    ui->btnYourTime->setStyleSheet("background-color: white; color: black;");
+    ui->btnGroupTime->setStyleSheet("background-color: #333333; color: #888888;");
+}
+
+void MainWindow::on_btnGroupTime_clicked()
+{
+    ui->btnGroupTime->setStyleSheet("background-color: white; color: black;");
+    ui->btnYourTime->setStyleSheet("background-color: #333333; color: #888888;");
+}

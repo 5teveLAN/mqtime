@@ -48,6 +48,8 @@ private slots:
     void on_btnCreateEvent_clicked();
     void on_btnJoinEvent_clicked();
     void on_pushButton_clicked();
+    void on_btnYourTime_clicked();
+    void on_btnGroupTime_clicked();
 
 private:
     Ui::MainWindow *ui;
