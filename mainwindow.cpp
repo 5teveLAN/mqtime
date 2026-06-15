@@ -132,7 +132,11 @@ void MainWindow::initializeTimeTables()
 
     // Disables the dotted selection border around the cell completely
     ui->tableGroupTime->setSelectionMode(QAbstractItemView::NoSelection);
-
+    ui->tableGroupTime->setStyleSheet(
+        "QTableWidget::item:hover {"
+        "background-color: rgb(255, 255, 255);"
+        "}"
+        );
     // 6. Initialize Empty Cell Items to Prevent Null Pointer Segment Faults Later
     for (int row = 0; row < rowHeaders.size(); ++row)
     {
@@ -269,8 +273,9 @@ void MainWindow::onEventMatrixUpdated()
             QTableWidgetItem *item = ui->tableGroupTime->item(row, col);
             if (item)
             {
-                item->setText("-");
+                item->setText("");
                 item->setBackground(Qt::transparent);
+                item->setToolTip("None");
             }
         }
     }
@@ -304,11 +309,12 @@ void MainWindow::onEventMatrixUpdated()
             if (item)
             {
                 // Display the literal voter quantity count within the layout cell
-                item->setText(QString::number(totalVotes));
+                item->setText("");
 
                 // Calculate opacity factor dynamically based on max attendance density bounds
                 // Alpha scale channels run from 0 (completely invisible) up to 255 (fully solid)
                 int alpha = 0;
+                item->setToolTip(slot.getVoters().join("\n"));
                 if (maxVotes > 0)
                 {
                     alpha = (totalVotes * 200) / maxVotes + 55; // Scales alpha cleanly from 55 to 255
