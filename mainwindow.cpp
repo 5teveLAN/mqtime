@@ -133,6 +133,13 @@ void MainWindow::initializeTimeTables()
     // Disables the dotted selection border around the cell completely
     ui->tableGroupTime->setSelectionMode(QAbstractItemView::NoSelection);
 
+    ui->tableGroupTime->setStyleSheet(
+        "QTableWidget::item:hover {"
+        "background-color: rgb(120,255,180);"
+        "border: 2px solid white;"
+        "}"
+        );
+
     // 6. Initialize Empty Cell Items to Prevent Null Pointer Segment Faults Later
     for (int row = 0; row < rowHeaders.size(); ++row)
     {
