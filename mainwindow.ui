@@ -6,91 +6,54 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>398</width>
-    <height>483</height>
+    <width>802</width>
+    <height>615</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">/* ==========================================
-   1. TABLE STYLES (Page 4 / Matrix Layout)
-   ========================================== */
+   <string notr="true">/* 第四頁表格樣式 */
 QTableWidget#tableTimeMatrix {
-  background-color: #050505;
-  gridline-color: #222222;
-  border: 1px solid #333333;
-  border-radius: 8px;
+    background-color: #050505;
+    gridline-color: #222222; /* 網格線顏色 */
+    border: 1px solid #333333;
+    border-radius: 8px;
 }
 
+/* 表格標題 (日期與時間列) */
 QHeaderView::section {
-  background-color: #0d0d0d;
-  color: #888888;
-  padding: 8px;
-  border: 1px solid #222222;
-  font-size: 12px;
+    background-color: #0d0d0d;
+    color: #888888;
+    padding: 8px;
+    border: 1px solid #222222;
+    font-size: 12px;
 }
 
-/* ==========================================
-   2. GLOBAL BUTTON DEFAULT STYLES
-   ========================================== */
-QPushButton {
-  background-color: #f0f0f0; 
-  color: #333333;            
-  border: 1px solid #cccccc;
-  border-radius: 4px;
-  padding: 6px 12px;
+/* 分頁按鈕基礎樣式 */
+QPushButton#btnYourTime, QPushButton#btnGroupTime {
+    background-color: #121212;
+    color: #888888;
+    border: 1px solid #333333;
+    border-radius: 4px;
+    padding: 10px;
+    font-weight: bold;
 }
 
-QPushButton:hover {
-  background-color: #e5e5e5;
+/* 當 Your Time 被選中時 (白底黑字) */
+QPushButton#btnYourTime {
+    background-color: #FFFFFF;
+    color: #000000;
 }
 
-/* ==========================================
-   3. SPECIFIC SUBMIT BUTTON
-   ========================================== */
+/* 確認送出按鈕 (亮綠色) */
 QPushButton#btnSubmitTime {
-  background-color: #2ecc71;
-  color: #ffffff;
-  border-radius: 6px;
-  font-weight: bold;
-  min-height: 40px;
-}
-
-QPushButton#btnSubmitTime:hover {
-  background-color: #27ae60;
-}
-
-/* ==========================================
-   4. NAVIGATION BUTTONS (Your Time / Group Time)
-   ========================================== */
-/* Default / Unchecked State (Dark Theme base) */
-QPushButton#btnYourTime:unchecked, 
-QPushButton#btnGroupTime:unchecked {
-  background-color: #121212;
-  color: #888888;
-  border: 1px solid #333333;
-  border-radius: 4px;
-  padding: 10px;
-  font-weight: bold;
-}
-
-/* Hover State for Navigation Buttons */
-QPushButton#btnYourTime:unchecked:hover, 
-QPushButton#btnGroupTime:unchecked:hover {
-  background-color: #1c1c1c;
-  color: #b3b3b3;
-}
-
-/* Active / Checked State (白底黑字 + 藍框) */
-QPushButton#btnYourTime:checked, 
-QPushButton#btnGroupTime:checked {
-  background-color: #ffffff; 
-  color: #111111;            
-  font-weight: bold;         
-  border: 2px solid #2b73af; 
-  padding: 9px; /* Compensates for the 2px border change to prevent layout jumping */
+    background-color: #2ECC71;
+    color: white;
+    border-radius: 6px;
+    font-weight: bold;
+    min-height: 40px;
 }</string>
   </property>
   <widget class="QWidget" name="centralwidget">
@@ -98,7 +61,29 @@ QPushButton#btnGroupTime:checked {
     <item>
      <widget class="QStackedWidget" name="stackedWidget">
       <property name="styleSheet">
-       <string notr="true"/>
+       <string notr="true">/* 月曆全體深色化 */
+QCalendarWidget QWidget {
+    background-color: #050505;
+}
+
+/* 月曆上方的導覽列 (月份/年份) */
+QCalendarWidget QToolButton {
+    color: white;
+    background-color: #121212;
+    border-radius: 4px;
+}
+
+/* 星期幾與日期 */
+QCalendarWidget QAbstractItemView:enabled {
+    color: #FFFFFF;
+    selection-background-color: #FFFFFF; /* 選中的日期變白底 */
+    selection-color: #000000;            /* 字變黑 */
+}
+
+/* 網格線顏色 */
+QCalendarWidget {
+    border: 1px solid #333333;
+}</string>
       </property>
       <property name="currentIndex">
        <number>0</number>
@@ -106,7 +91,8 @@ QPushButton#btnGroupTime:checked {
       <widget class="QWidget" name="page_1">
        <property name="font">
         <font>
-         <family>.AppleSystemUIFont</family>
+         <family>Microsoft JhengHei UI</family>
+         <pointsize>14</pointsize>
         </font>
        </property>
        <layout class="QVBoxLayout" name="verticalLayout">
@@ -119,7 +105,7 @@ QPushButton#btnGroupTime:checked {
            </font>
           </property>
           <property name="text">
-           <string>MeetSync</string>
+           <string>MQTime</string>
           </property>
          </widget>
         </item>
@@ -131,10 +117,13 @@ QPushButton#btnGroupTime:checked {
          </widget>
         </item>
         <item>
+         <widget class="QLineEdit" name="lineEdit"/>
+        </item>
+        <item>
          <widget class="QLabel" name="label_2">
           <property name="font">
            <font>
-            <pointsize>12</pointsize>
+            <pointsize>16</pointsize>
             <bold>false</bold>
            </font>
           </property>
@@ -166,46 +155,22 @@ QPushButton#btnGroupTime:checked {
       <widget class="QWidget" name="page_2_host">
        <layout class="QVBoxLayout" name="verticalLayout_2">
         <item>
-         <widget class="QLineEdit" name="txtEventName">
-          <property name="text">
-           <string/>
-          </property>
-          <property name="placeholderText">
-           <string>輸入活動名稱</string>
-          </property>
-         </widget>
+         <widget class="QLineEdit" name="txtEventName"/>
         </item>
         <item>
-         <widget class="MultiSelectCalendar" name="calendarWidget">
+         <widget class="QCalendarWidget" name="calendarWidget">
+          <property name="tabletTracking">
+           <bool>true</bool>
+          </property>
           <property name="styleSheet">
-           <string notr="true">
-
-/* 星期幾與日期 */
-QCalendarWidget QAbstractItemView:enabled {
-    color: #FFFFFF;
-    selection-background-color: #FFFFFF; /* 選中的日期變白底 */
-    selection-color: #000000;            /* 字變黑 */
+           <string notr="true">QCalendarWidget QHeaderView {
+    background-color: #050505;
 }
 
-/* 網格線顏色 */
-QCalendarWidget {
-    border: 1px solid #333333;
+QCalendarWidget QHeaderView::section {
+    background-color: #050505;
+    color: white;
 }</string>
-          </property>
-          <property name="gridVisible">
-           <bool>false</bool>
-          </property>
-          <property name="verticalHeaderFormat">
-           <enum>QCalendarWidget::VerticalHeaderFormat::NoVerticalHeader</enum>
-          </property>
-          <property name="navigationBarVisible">
-           <bool>true</bool>
-          </property>
-          <property name="dateEditEnabled">
-           <bool>true</bool>
-          </property>
-          <property name="dateEditAcceptDelay">
-           <number>15</number>
           </property>
          </widget>
         </item>
@@ -380,24 +345,12 @@ QCalendarWidget {
             <property name="text">
              <string>Your Time</string>
             </property>
-            <property name="checkable">
-             <bool>true</bool>
-            </property>
-            <property name="checked">
-             <bool>false</bool>
-            </property>
            </widget>
           </item>
           <item>
            <widget class="QPushButton" name="btnGroupTime">
             <property name="text">
              <string>Group Time</string>
-            </property>
-            <property name="checkable">
-             <bool>true</bool>
-            </property>
-            <property name="checked">
-             <bool>false</bool>
             </property>
            </widget>
           </item>
@@ -411,32 +364,10 @@ QCalendarWidget {
          </layout>
         </item>
         <item>
-         <widget class="QStackedWidget" name="stackedTableContainer">
-          <property name="currentIndex">
-           <number>1</number>
-          </property>
-          <widget class="QWidget" name="page">
-           <layout class="QVBoxLayout" name="verticalLayout_7">
-            <item>
-             <widget class="QTableWidget" name="tableYourTime"/>
-            </item>
-           </layout>
-          </widget>
-          <widget class="QWidget" name="page_2">
-           <layout class="QVBoxLayout" name="verticalLayout_6">
-            <item>
-             <widget class="QTableWidget" name="tableGroupTime">
-              <property name="enabled">
-               <bool>true</bool>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </widget>
+         <widget class="QTableWidget" name="tableTimeMatrix"/>
         </item>
         <item>
-         <widget class="QPushButton" name="btnSubmitTime">
+         <widget class="QPushButton" name="pushButton">
           <property name="text">
            <string>送出</string>
           </property>
@@ -453,20 +384,13 @@ QCalendarWidget {
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>398</width>
-     <height>30</height>
+     <width>802</width>
+     <height>25</height>
     </rect>
    </property>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <customwidgets>
-  <customwidget>
-   <class>MultiSelectCalendar</class>
-   <extends>QCalendarWidget</extends>
-   <header>multiselectcalendar.h</header>
-  </customwidget>
- </customwidgets>
  <resources/>
  <connections/>
 </ui>
