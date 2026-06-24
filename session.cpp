@@ -7,7 +7,7 @@ Session::Session(MainWindow *window)
     m_mainWindow(window)
 {
     m_eventHandler = new EventHandler(this);
-    //m_mqttHandler = new MqttHandler();
+    m_mqttHandler = new MqttHandler();
     this->initConnections();
 }
 

@@ -7,6 +7,7 @@
 #include <QString>
 #include <QStringList>
 #include <QTime>
+#include <QSet>
 
 #include "participant.h"
 #include "timeslot.h"
@@ -27,6 +28,9 @@ private:
     QList<Participant> m_participants;
     QList<TimeSlot> m_timeSlots;
 
+    int m_targetParticipants = 1;
+    QSet<QString> m_votedUsers;
+
 public:
     Event() = default;
 
@@ -42,6 +46,11 @@ public:
     QList<QDate> getSelectedDates() const;
     QTime getStartTime() const;
     QTime getEndTime() const;
+    int targetParticipants() const;
+    void setTargetParticipants(int count);
+
+    void addVotedUser(const QString &user);
+    int votedUserCount() const;
 
     // Participant
     void addParticipant(const QString &name);

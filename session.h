@@ -4,6 +4,7 @@
 #include <QObject>
 #include <QString>
 #include "eventhandler.h"
+#include "mqtthandler.h"
 class MainWindow;
 class EventHandler; // for initConnections(MainWindow *window)
 class Session : public QObject
@@ -18,6 +19,9 @@ private:
     void setRole(bool isHost);
 
     void initConnections();
+    MqttHandler *m_mqttHandler;
+private slots:
+    void onMqttMessageReceived(const QString &topic,const QString &message);
 
 public:
     Session(MainWindow *window);

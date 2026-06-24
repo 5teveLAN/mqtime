@@ -88,6 +88,17 @@ void EventHandler::onTimeSelectionChanged(QStringList timeSlots)
     {
         m_event->vote(currentUser, slotTime);
     }
+    m_event->addVotedUser(currentUser);
+
+    qDebug() << "Voted Users:"
+             << m_event->votedUserCount()
+             << "/"
+             << m_event->targetParticipants();
+    if (m_event->votedUserCount() ==
+        m_event->targetParticipants())
+    {
+        qDebug() << "EVENT COMPLETE!";
+    }
 
     qDebug() << "[EventHandler] Overwrote selection matrix successfully for user:" << currentUser;
 

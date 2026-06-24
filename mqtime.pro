@@ -12,6 +12,7 @@ SOURCES += \
     eventhandler.cpp \
     main.cpp \
     mainwindow.cpp \
+    mqtthandler.cpp \
     multiselectcalendar.cpp \
     participant.cpp \
     session.cpp \
@@ -21,6 +22,7 @@ HEADERS += \
     event.h \
     eventhandler.h \
     mainwindow.h \
+    mqtthandler.h \
     multiselectcalendar.h \
     participant.h \
     session.h \
