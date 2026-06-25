@@ -1,6 +1,8 @@
 #include "eventhandler.h"
 #include <QRandomGenerator>
 #include <algorithm> // Required for std::sort
+#include <QJsonDocument>
+#include <QJsonObject>
 
 EventHandler::EventHandler(Session *session, QObject *parent)
     : QObject{parent}
@@ -39,6 +41,7 @@ void EventHandler::onCreateEventSubmitted(QString eventName, QStringList dates, 
     m_event->setSelectedDates(convertedDates); // Model stores ordered collection
     m_event->setTimeRange(startTime, endTime);
     m_event->setCreator(currentUser);
+    m_event->setTargetParticipants(1);
 
     // 4. Generate hourly TimeSlots (Will also be appended sequentially)
     for (const QDate &date : std::as_const(convertedDates))
@@ -63,11 +66,18 @@ void EventHandler::onCreateEventSubmitted(QString eventName, QStringList dates, 
 void EventHandler::onJoinEventSubmitted(QString inviteCode)
 {
     m_inviteCode = inviteCode;
-    m_event =  this->joinEvent(m_inviteCode);
+    m_event = this->joinEvent(m_inviteCode);
+
     if (m_event)
+    {
+        m_event->setTargetParticipants(m_event->targetParticipants() + 1);
+        qDebug() << "Participants:"<< m_event->targetParticipants();
         emit eventJoinSuccessed(m_event);
+    }
     else
+    {
         emit eventJoinFailed();
+    }
 }
 
 void EventHandler::onTimeSelectionChanged(QStringList timeSlots)
@@ -88,11 +98,30 @@ void EventHandler::onTimeSelectionChanged(QStringList timeSlots)
     {
         m_event->vote(currentUser, slotTime);
     }
+    m_event->addVotedUser(currentUser);
 
-    qDebug() << "[EventHandler] Overwrote selection matrix successfully for user:" << currentUser;
+    qDebug() << "Voted Users:"
+             << m_event->votedUserCount()
+             << "/"
+             << m_event->targetParticipants();
 
-    // Broadcast the signal to refresh the UI tables (both Your Time and Group Time)
-    emit eventMatrixUpdated();
+    QJsonObject obj;
+
+    if (m_event->votedUserCount() == m_event->targetParticipants())
+    {
+        obj["type"] = "event_complete";
+    }
+    else
+    {
+        obj["type"] = "vote_update";
+    }
+
+    QJsonDocument doc(obj);
+
+    m_session->getMqttHandler()->publishMessage(
+        "mqtime/event",
+        QString(doc.toJson(QJsonDocument::Compact))
+        );
 }
 
 

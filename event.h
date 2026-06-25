@@ -7,6 +7,7 @@
 #include <QString>
 #include <QStringList>
 #include <QTime>
+#include <QSet>
 
 #include "participant.h"
 #include "timeslot.h"
@@ -26,6 +27,10 @@ private:
     // 參與者與時段
     QList<Participant> m_participants;
     QList<TimeSlot> m_timeSlots;
+
+    // 投票完成判定
+    int m_targetParticipants = 1;
+    QSet<QString> m_votedUsers;
 
 public:
     Event() = default;
@@ -57,6 +62,12 @@ public:
     int getMaxVoteCount() const;
     void vote(const QString &user,const QString &time);
     void clearUserVotes(const QString &user);
+    // 投票完成判定
+    int targetParticipants() const;
+    void setTargetParticipants(int count);
+
+    void addVotedUser(const QString &user);
+    int votedUserCount() const;
 
     // 根據日期與時間範圍建立時段
     void createSchedule(int intervalMinutes);

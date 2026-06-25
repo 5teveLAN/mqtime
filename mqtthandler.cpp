@@ -9,7 +9,7 @@ MqttHandler::MqttHandler(QObject *parent)
     , m_clientId("")
     , m_username("")
     , m_password("")
-    , m_topic("test_topic")
+    , m_topic("mqtime/event")
 {
     m_client = new QMqttClient(this);
 
@@ -22,11 +22,11 @@ MqttHandler::MqttHandler(QObject *parent)
     m_client->setPassword(m_password);
 
     // Connections
-    connect(m_client,
-            &QMqttClient::connected,
-            this,
-            &MqttHandler::mqttConnectionEstablished,
-            Qt::UniqueConnection);
+    connect(m_client,&QMqttClient::connected,this,[this]()
+            {
+                emit mqttConnectionEstablished();
+                subscribeToTopic();
+            });
     connect(m_client, &QMqttClient::messageReceived, this, &MqttHandler::handleMessage);
     connect(m_client, &QMqttClient::errorChanged, this, [this](QMqttClient::ClientError error) {
         emit mqttErrorOccurred(QString("MQTT Error Code: %1").arg(error));
@@ -89,4 +89,20 @@ void MqttHandler::subscribeToTopic()
     }
 }
 
-void MqttHandler::handleMessage(const QByteArray &message, const QMqttTopicName &topic) {}
+void MqttHandler::handleMessage(const QByteArray &message,const QMqttTopicName &topic)
+{
+    emit mqttMessageReceived(
+        topic.name(),
+        QString::fromUtf8(message)
+        );
+}
+void MqttHandler::publishMessage(const QString &topic,const QString &message)
+{
+    if (m_client->state() == QMqttClient::Connected)
+    {
+        m_client->publish(
+            topic,
+            message.toUtf8()
+            );
+    }
+}

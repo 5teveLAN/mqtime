@@ -34,6 +34,8 @@ signals:
     void joinEventSubmitted(const QString &inviteCode);
     // Page 3
     void timeSelectionChanged(const QStringList &timeSlots);
+    // MQTT Notification
+
 
 public slots:
     // Page 1
@@ -45,6 +47,8 @@ public slots:
     void onEventJoinFailed();
     // Page 3
     void onEventMatrixUpdated();
+    void onVoteUpdated();
+    void onEventCompleted();
 
 private slots:
     void on_btnHost_clicked();

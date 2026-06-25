@@ -353,3 +353,20 @@ void MainWindow::on_btnGroupTime_clicked()
     // 3. Switch the internal QStackedWidget container to display pageGroupTime (Index 1)
     ui->stackedTableContainer->setCurrentIndex(1);
 }
+void MainWindow::onVoteUpdated()
+{
+    QMessageBox::information(
+        this,
+        "Notification",
+        "Someone updated the vote!"
+        );
+}
+
+void MainWindow::onEventCompleted()
+{
+    QMessageBox::information(
+        this,
+        "Notification",
+        "Everyone has finished voting!"
+        );
+}

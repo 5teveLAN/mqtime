@@ -143,3 +143,22 @@ int Event::getMaxVoteCount() const
     }
     return maxVotes;
 }
+int Event::targetParticipants() const
+{
+    return m_targetParticipants;
+}
+
+void Event::setTargetParticipants(int count)
+{
+    m_targetParticipants = count;
+}
+
+void Event::addVotedUser(const QString &user)
+{
+    m_votedUsers.insert(user);
+}
+
+int Event::votedUserCount() const
+{
+    return m_votedUsers.size();
+}

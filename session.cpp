@@ -1,4 +1,7 @@
 #include "session.h"
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QDebug>
 #include <QRandomGenerator>
 #include "mainwindow.h"
 
@@ -7,8 +10,9 @@ Session::Session(MainWindow *window)
     m_mainWindow(window)
 {
     m_eventHandler = new EventHandler(this);
-    //m_mqttHandler = new MqttHandler();
+    m_mqttHandler = new MqttHandler(this);
     this->initConnections();
+    m_mqttHandler->connectToBroker();
 }
 
 QString Session::getCurrentUser()
@@ -58,6 +62,9 @@ void Session::initConnections()
         m_eventHandler, &EventHandler::eventJoinSuccessed,
         m_mainWindow, &MainWindow::onEventJoinSuccessed
         );
+    connect(
+        m_mqttHandler,&MqttHandler::mqttMessageReceived,this,&Session::onMqttMessageReceived
+        );
 
 
     // ==========================================
@@ -72,6 +79,25 @@ void Session::initConnections()
         m_eventHandler, &EventHandler::eventMatrixUpdated,
         m_mainWindow, &MainWindow::onEventMatrixUpdated
         );
+    connect(
+        m_mqttHandler,
+        &MqttHandler::mqttConnectionEstablished,
+        m_mqttHandler,
+        &MqttHandler::subscribeToTopic
+        );
+    connect(
+        this,
+        &Session::voteUpdated,
+        m_mainWindow,
+        &MainWindow::onVoteUpdated
+        );
+
+    connect(
+        this,
+        &Session::eventCompleted,
+        m_mainWindow,
+        &MainWindow::onEventCompleted
+        );
 }
 
 
@@ -81,9 +107,36 @@ void Session::onRoleSelected(QString username, bool isHost)
     m_isHost = isHost;
     emit roleSetupSuccessed(isHost);
 }
+void Session::onMqttMessageReceived(const QString &topic,const QString &message)
+{
+    qDebug() << "[MQTT]";
+    qDebug() << "Topic:" << topic;
+    qDebug() << "Message:" << message;
 
+    QJsonDocument doc = QJsonDocument::fromJson(message.toUtf8());
+
+    if (!doc.isObject())
+        return;
+
+    QJsonObject obj = doc.object();
+
+    QString type = obj["type"].toString();
+
+    if (type == "vote_update")
+    {
+        emit voteUpdated();
+    }
+    else if (type == "event_complete")
+    {
+        emit eventCompleted();
+    }
+}
 
 void Session::setRole(bool isHost)
 {
     m_isHost = isHost;
+}
+MqttHandler *Session::getMqttHandler() const
+{
+    return m_mqttHandler;
 }
