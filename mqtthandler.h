@@ -29,22 +29,31 @@ public:
     void setTopic(const QString &topic);
 
     // Getter for UI
-    QString getBrokerAddress() const;
-    quint16 getBrokerPort() const;
-
+    QString getBrokerAddress() const { return m_brokerAddress; }
+    quint16 getBrokerPort() const { return m_brokerPort; }
+    QString getClientId() const { return m_clientId; }
+    QString getTopic() const { return m_topic; }
+    QMqttClient::ClientState getState() const { return m_client ? m_client->state() : QMqttClient::Disconnected; }
+    // Connection lifecycle
     void connectToBroker();
+    void disconnectFromBroker();
     void subscribeToTopic();
+    void unsubscribeFromTopic();
     void publishMessage(const QString &topic, const QString &message);
 
 signals:
     void mqttMessageReceived(const QString &topic, const QString &message);
     void mqttConnectionEstablished();
+    void mqttConnectionLost();
     void mqttTopicSubscribed(const QString &topic);
     void mqttErrorOccurred(const QString &error);
     void mqttSettingsChanged(); // Notify UI that values were updated
 
 private slots:
     void handleMessage(const QByteArray &message, const QMqttTopicName &topic);
+    void onConnected();
+    void onDisconnected();
 };
 
 #endif // MQTTHANDLER_H
+

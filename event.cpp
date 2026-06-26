@@ -1,6 +1,10 @@
 #include "event.h"
 #include "participant.h"
 #include "timeslot.h"
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QJsonArray>
+#include <QDebug>
 
 void Event::setTitle(const QString &title)
 {
@@ -143,3 +147,111 @@ int Event::getMaxVoteCount() const
     }
     return maxVotes;
 }
+
+QByteArray Event::toJson() const
+{
+    QJsonObject root;
+    root["title"] = m_title;
+    root["creator"] = m_creator;
+    root["startTime"] = m_startTime.toString("HH:mm");
+    root["endTime"] = m_endTime.toString("HH:mm");
+
+    // Serialize dates
+    QJsonArray datesArray;
+    for (const QDate &date : m_selectedDates) {
+        datesArray.append(date.toString("yyyy-MM-dd"));
+    }
+    root["dates"] = datesArray;
+
+    // Serialize participants with their votes
+    QJsonArray participantsArray;
+    for (const Participant &p : m_participants) {
+        QJsonObject pObj;
+        pObj["name"] = p.name();
+
+        QJsonArray timesArray;
+        for (const QString &t : p.availableTimes()) {
+            timesArray.append(t);
+        }
+        pObj["availableTimes"] = timesArray;
+        participantsArray.append(pObj);
+    }
+    root["participants"] = participantsArray;
+
+    // Serialize timeslots with their voters
+    QJsonArray slotsArray;
+    for (const TimeSlot &slot : m_timeSlots) {
+        QJsonObject sObj;
+        sObj["time"] = slot.getTime();
+
+        QJsonArray votersArray;
+        for (const QString &voter : slot.getVoters()) {
+            votersArray.append(voter);
+        }
+        sObj["voters"] = votersArray;
+        slotsArray.append(sObj);
+    }
+    root["slots"] = slotsArray;
+
+    return QJsonDocument(root).toJson(QJsonDocument::Compact);
+}
+
+bool Event::fromJson(const QByteArray &data)
+{
+    QJsonDocument doc = QJsonDocument::fromJson(data);
+    if (!doc.isObject()) {
+        qWarning() << "[Event] Invalid JSON data";
+        return false;
+    }
+
+    QJsonObject obj = doc.object();
+
+    m_title = obj.value("title").toString();
+    m_creator = obj.value("creator").toString();
+
+    m_startTime = QTime::fromString(obj.value("startTime").toString(), "HH:mm");
+    m_endTime = QTime::fromString(obj.value("endTime").toString(), "HH:mm");
+
+    // Deserialize dates
+    m_selectedDates.clear();
+    QJsonArray datesArray = obj.value("dates").toArray();
+    for (const QJsonValue &val : datesArray) {
+        QDate date = QDate::fromString(val.toString(), "yyyy-MM-dd");
+        if (date.isValid()) {
+            m_selectedDates.append(date);
+        }
+    }
+
+    // Deserialize participants
+    m_participants.clear();
+    QJsonArray participantsArray = obj.value("participants").toArray();
+    for (const QJsonValue &val : participantsArray) {
+        QJsonObject pObj = val.toObject();
+        QString name = pObj.value("name").toString();
+
+        Participant p(name);
+        QJsonArray timesArray = pObj.value("availableTimes").toArray();
+        for (const QJsonValue &tVal : timesArray) {
+            p.vote(tVal.toString());
+        }
+        m_participants.append(p);
+    }
+
+    // Deserialize timeslots
+    m_timeSlots.clear();
+    QJsonArray slotsArray = obj.value("slots").toArray();
+    for (const QJsonValue &val : slotsArray) {
+        QJsonObject sObj = val.toObject();
+        QString time = sObj.value("time").toString();
+
+        TimeSlot slot(time);
+        QJsonArray votersArray = sObj.value("voters").toArray();
+        for (const QJsonValue &vVal : votersArray) {
+            slot.addVote(vVal.toString());
+        }
+        m_timeSlots.append(slot);
+    }
+
+    return true;
+}
+

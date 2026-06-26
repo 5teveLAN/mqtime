@@ -82,3 +82,26 @@ CMakeLists.txt.user*
 .uic/
 /build*/
 /.qtcreator/
+
+# VSCode settings
+.vscode/
+
+# MOC generated headers
+moc_predefs.h
+
+# Build output directories
+mqtime.app/
+
+# AI assistant files
+.continue/
+
+# Test build artifacts
+tests/Makefile
+tests/*.o
+tests/moc_*
+tests/*.moc
+tests/target_wrapper.sh
+tests/test_mqtt_handler
+
+# Test directory (local development only, not for master)
+tests/

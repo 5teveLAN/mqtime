@@ -17,6 +17,10 @@ private:
     QString generateInviteCode();
     Event *joinEvent(QString inviteCode);
 
+    // JSON serialization helpers
+    QByteArray serializeEventToJson() const;
+    bool deserializeEventFromJson(const QByteArray &data);
+
 public:
     explicit EventHandler(Session *session, QObject *parent = nullptr);
 
@@ -40,5 +44,9 @@ public slots:
 
     // Page 3
     void onTimeSelectionChanged(QStringList timeSlots);
+
+    // MQTT
+    void onMqttMessageReceived(const QString &topic, const QString &message);
+    void publishEventState();
 };
 #endif // EVENTHANDLER_H
