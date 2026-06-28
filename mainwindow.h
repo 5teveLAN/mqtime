@@ -41,7 +41,7 @@ public slots:
     // Page 2 (Host)
     void onEventCreationSuccessed(QString inviteCode, Event *event);
     // Page 2 (Guest)
-    void onEventJoinSuccessed(Event *event);
+    void onEventJoinSuccessed(QString inviteCode, Event *event);
     void onEventJoinFailed();
     // Page 3
     void onEventMatrixUpdated();
@@ -57,3 +57,4 @@ private slots:
     void on_btnYourTime_clicked();
 };
 #endif // MAINWINDOW_H
+

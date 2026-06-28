@@ -350,19 +350,6 @@ QCalendarWidget {
          </widget>
         </item>
         <item>
-         <widget class="QLabel" name="lblInviteCode">
-          <property name="font">
-           <font>
-            <pointsize>18</pointsize>
-            <bold>true</bold>
-           </font>
-          </property>
-          <property name="text">
-           <string>Hi👋, 邀請碼: XXXXX</string>
-          </property>
-         </widget>
-        </item>
-        <item>
          <widget class="QPushButton" name="btnJoinEvent">
           <property name="text">
            <string>進入活動</string>

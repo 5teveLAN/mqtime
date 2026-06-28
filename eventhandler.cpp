@@ -151,7 +151,7 @@ void EventHandler::onMqttMessageReceived(const QString &topic, const QString &me
                 m_retainedMessageReceived = true;
                 m_joinTimeoutTimer->stop(); // Cancel the timeout
                 qDebug() << "[EventHandler] Retained message received, join successful for invite code:" << m_inviteCode;
-                emit eventJoinSuccessed(m_event);
+                emit eventJoinSuccessed(m_inviteCode, m_event);
             } else {
                 // Normal runtime update from another participant
                 emit eventMatrixUpdated();
