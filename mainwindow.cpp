@@ -163,7 +163,7 @@ void MainWindow::onEventCreationSuccessed(QString inviteCode, Event *event)
     // Save the passed object address directly into the class member pointer
     m_event = event;
 
-    ui->lblInviteCode->setText("Hi👋, 邀請碼: " + inviteCode);
+    ui->lblInviteCode_2->setText("Hi👋, 邀請碼: " + inviteCode);
     ui->lblInviteCode_2->setText("Hi👋, 邀請碼: " + inviteCode);
 
     // Construct the table dimension parameters
@@ -179,7 +179,7 @@ void MainWindow::onEventJoinSuccessed(QString inviteCode, Event *event)
     // Save the passed object address directly into the class member pointer
     m_event = event;
 
-    ui->lblInviteCode->setText("Hi👋, 邀請碼: " + inviteCode);
+    ui->lblInviteCode_2->setText("Hi👋, 邀請碼: " + inviteCode);
     ui->lblInviteCode_2->setText("Hi👋, 邀請碼: " + inviteCode);
 
     // Construct the table dimension parameters
