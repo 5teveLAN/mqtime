@@ -174,10 +174,13 @@ void MainWindow::onEventCreationSuccessed(QString inviteCode, Event *event)
     ui->stackedWidget->setCurrentWidget(ui->page_3);  // Shift main screen layout view
 }
 
-void MainWindow::onEventJoinSuccessed(Event *event)
+void MainWindow::onEventJoinSuccessed(QString inviteCode, Event *event)
 {
     // Save the passed object address directly into the class member pointer
     m_event = event;
+
+    ui->lblInviteCode->setText("Hi👋, 邀請碼: " + inviteCode);
+    ui->lblInviteCode_2->setText("Hi👋, 邀請碼: " + inviteCode);
 
     // Construct the table dimension parameters
     initializeTimeTables();
@@ -187,14 +190,12 @@ void MainWindow::onEventJoinSuccessed(Event *event)
     ui->stackedWidget->setCurrentWidget(ui->page_3);  // Shift main screen layout view
 }
 
-
 void MainWindow::on_btnJoinEvent_clicked()
 {
     QString inviteCode = ui->txtInviteCode->text().trimmed();
     if (inviteCode.isEmpty()) return;
     emit joinEventSubmitted(inviteCode);
 }
-
 
 void MainWindow::onEventJoinFailed()
 {
@@ -353,3 +354,4 @@ void MainWindow::on_btnGroupTime_clicked()
     // 3. Switch the internal QStackedWidget container to display pageGroupTime (Index 1)
     ui->stackedTableContainer->setCurrentIndex(1);
 }
+

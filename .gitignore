@@ -105,3 +105,4 @@ tests/test_mqtt_handler
 
 # Test directory (local development only, not for master)
 # tests/
+mainwindow.ui

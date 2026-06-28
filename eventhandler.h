@@ -32,7 +32,7 @@ signals:
     void eventCreationSuccessed(QString inviteCode, Event *event);
 
     // Page 2 (Guest)
-    void eventJoinSuccessed(Event *event);
+    void eventJoinSuccessed(QString inviteCode, Event *event);
     void eventJoinFailed();
 
     // Page 3
@@ -53,3 +53,4 @@ public slots:
     void publishEventState();
 };
 #endif // EVENTHANDLER_H
+
