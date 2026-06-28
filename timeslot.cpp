@@ -7,7 +7,9 @@ TimeSlot::TimeSlot(const QString &time)
 
 void TimeSlot::addVote(const QString &user)
 {
-    m_voters.append(user);
+    if (!m_voters.contains(user)) {
+        m_voters.append(user);
+    }
 }
 
 void TimeSlot::removeVote(const QString &user)

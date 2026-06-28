@@ -119,7 +119,7 @@ QPushButton#btnGroupTime:checked {
            </font>
           </property>
           <property name="text">
-           <string>MeetSync</string>
+           <string>MQTime</string>
           </property>
          </widget>
         </item>

@@ -68,14 +68,14 @@ void Session::initMqtt()
 void Session::setupTopicMapping(const QString &inviteCode)
 {
     // Generate a deterministic, unique topic from the 5-character invite code
-    // Topic format: "meetsync/{hash_prefix}/{invite_code}"
+    // Topic format: "mqtime/{hash_prefix}/{invite_code}"
     // The hash prefix adds an extra layer to prevent topic collisions
     QByteArray hash = QCryptographicHash::hash(
         inviteCode.toUtf8(),
         QCryptographicHash::Sha256
     ).toHex().left(8);
 
-    QString topic = QString("meetsync/%1/%2").arg(QString(hash), inviteCode);
+    QString topic = QString("mqtime/%1/%2").arg(QString(hash), inviteCode);
     m_mqttHandler->setTopic(topic);
     m_mqttHandler->subscribeToTopic();
 
@@ -109,8 +109,14 @@ void Session::initConnections()
     connect(
         m_eventHandler, &EventHandler::eventCreationSuccessed,
         this, [this](QString inviteCode, Event *event) {
-            // When the host creates an event, set up the MQTT topic mapping
+            // When the host creates an event:
+            // 1. Set up the MQTT topic mapping (subscribe to topic)
             setupTopicMapping(inviteCode);
+            // 2. Publish the initial event state as a retained message
+            //    so any Guest who later joins via this invite code
+            //    will immediately receive the full event data.
+            m_eventHandler->publishEventState();
+            // 3. Notify the UI
             m_mainWindow->onEventCreationSuccessed(inviteCode, event);
         });
 
@@ -120,16 +126,26 @@ void Session::initConnections()
     // ==========================================
     connect(
         m_mainWindow, &MainWindow::joinEventSubmitted,
-        m_eventHandler, &EventHandler::onJoinEventSubmitted
-        );
+        this, [this](QString inviteCode) {
+            // Guest flow:
+            // 1. Save the invite code
+            m_inviteCode = inviteCode;
+            // 2. Set up MQTT topic mapping FIRST so we're subscribed before
+            //    EventHandler starts waiting for the retained message.
+            setupTopicMapping(inviteCode);
+            // 3. Now tell EventHandler to start waiting for the retained message
+            m_eventHandler->onJoinEventSubmitted(inviteCode);
+        });
 
     connect(
         m_eventHandler, &EventHandler::eventJoinSuccessed,
-        this, [this](Event *event) {
-            // When a guest joins an event, subscribe to the topic derived from invite code
-            setupTopicMapping(m_inviteCode);
-            m_mainWindow->onEventJoinSuccessed(event);
-        });
+        m_mainWindow, &MainWindow::onEventJoinSuccessed
+        );
+
+    connect(
+        m_eventHandler, &EventHandler::eventJoinFailed,
+        m_mainWindow, &MainWindow::onEventJoinFailed
+        );
 
 
     // ==========================================

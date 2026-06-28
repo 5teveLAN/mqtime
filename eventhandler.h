@@ -2,6 +2,7 @@
 #define EVENTHANDLER_H
 
 #include <QObject>
+#include <QTimer>
 #include "event.h"
 #include "session.h"
 
@@ -14,6 +15,8 @@ private:
     Event *m_event;
     Session *m_session;
     QString m_inviteCode;
+    QTimer *m_joinTimeoutTimer; // 5-second timeout for guest join
+    bool m_retainedMessageReceived; // Flag to track if retained message arrived
     QString generateInviteCode();
     Event *joinEvent(QString inviteCode);
 
